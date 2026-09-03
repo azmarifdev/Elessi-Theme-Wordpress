@@ -28,7 +28,8 @@
        block with top:100% ensures it starts at the bottom of #masthead. */
     top: 100%;
     left: 50%;
-    width: 70%;
+    width: max-content;
+    max-width: calc(100vw - 40px);
     z-index: 999;
     background: #fff;
     border: 1px solid rgba(0, 0, 0, 0.04);
@@ -55,7 +56,8 @@
 /* ---- Inner Container ---- */
 
 .nasa-mm-inner {
-    width: 100%;
+    width: max-content;
+    max-width: 100%;
     margin-inline: auto;
     padding: 28px 32px 24px;
 }
@@ -171,10 +173,6 @@
 
 /* ---- Laptop (992–1199px) ---- */
 @media (max-width: 1199px) {
-    .nasa-mega-menu-wrap {
-        width: 85%;
-    }
-
     .nasa-mm-inner {
         max-width: calc(100% - 48px);
         padding: 24px 24px 20px;
