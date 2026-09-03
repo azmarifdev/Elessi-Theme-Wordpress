@@ -501,6 +501,11 @@ if (!function_exists('elessi_add_action_woo')) :
         add_action('nasa_checkout_form_layout', 'elessi_checkout_form_layout', 10, 1);
 
         /**
+         * Make Billing Phone required
+         */
+        add_filter('woocommerce_checkout_fields', 'elessi_make_billing_phone_required');
+
+        /**
          * Actions for Checkout Modern
          */
         if (defined('NASA_CHECKOUT_LAYOUT') && NASA_CHECKOUT_LAYOUT == 'modern') {
@@ -1885,6 +1890,20 @@ if (!function_exists('elessi_checkout_email_first')) :
     function elessi_checkout_email_first($checkout_fields)
     {
         $checkout_fields['billing']['billing_email']['priority'] = 5;
+
+        return $checkout_fields;
+    }
+endif;
+
+/**
+ * Make Billing Phone required in checkout
+ */
+if (!function_exists('elessi_make_billing_phone_required')) :
+    function elessi_make_billing_phone_required($checkout_fields)
+    {
+        if (isset($checkout_fields['billing']['billing_phone'])) {
+            $checkout_fields['billing']['billing_phone']['required'] = true;
+        }
 
         return $checkout_fields;
     }

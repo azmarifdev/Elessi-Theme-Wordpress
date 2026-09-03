@@ -55,7 +55,7 @@ global $product;
             <a href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>" class="button nasa-sidebar-return-shop" title="<?php echo esc_attr__('RETURN TO SHOP', 'elessi-theme'); ?>">
                 <?php echo esc_html__('RETURN TO SHOP', 'elessi-theme'); ?>
             </a>
-        </p>;
+        </p>
     <?php else : ?>
         <?php
         /**
